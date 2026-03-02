@@ -1,0 +1,58 @@
+{
+  "name": "@gdamalis/wordpress-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for WordPress site management via REST API",
+  "keywords": [
+    "mcp",
+    "wordpress",
+    "rest-api",
+    "model-context-protocol",
+    "typescript",
+    "cms",
+    "content-management",
+    "divi"
+  ],
+  "author": "Gabriel Damalis",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gdamalis/wordpress-mcp"
+  },
+  "type": "module",
+  "bin": {
+    "wordpress-mcp": "build/index.js"
+  },
+  "files": [
+    "build/**/*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:check": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "start": "node build/index.js",
+    "lint": "eslint src/ --ext .ts",
+    "lint:fix": "eslint src/ --ext .ts --fix",
+    "format": "prettier --write 'src/**/*.ts'",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "axios": "^1.7.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@types/node": "^20.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
